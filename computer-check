@@ -1,0 +1,51 @@
+# Laptop check (run on the other laptop)
+
+Run each command in PowerShell on the laptop. Copy the output into the "Results" section below, save this file, and share it.
+
+## 1. Running services
+
+```powershell
+Get-Service | Where-Object {$_.Status -eq 'Running'} | Select-Object Name,DisplayName | Format-Table -AutoSize
+```
+
+## 2. Drive type (SSD or HDD)
+
+```powershell
+Get-PhysicalDisk | Select-Object FriendlyName,MediaType,Size | Format-Table -AutoSize
+```
+
+## 3. Scheduled tasks not from Microsoft
+
+```powershell
+Get-ScheduledTask | Where-Object {$_.State -ne 'Disabled' -and $_.TaskPath -notlike '\Microsoft\*'} | Select-Object TaskName,TaskPath | Format-Table -AutoSize
+```
+
+## 4. Installed apps (name and publisher only)
+
+```powershell
+Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object DisplayName | Select-Object DisplayName,Publisher | Sort-Object DisplayName | Format-Table -AutoSize
+```
+
+---
+
+## Results
+
+### 1. Running services
+
+(paste here)
+
+### 2. Drive type
+
+(paste here)
+
+### 3. Scheduled tasks not from Microsoft
+
+(paste here)
+
+### 4. Installed apps
+
+(paste here)
+
+### Notes (anything you noticed, e.g. the Anoka Tech screen, seller name)
+
+(write here)
